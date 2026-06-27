@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days Since</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#111;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+    text-align:center;
+}
+
+.container{
+    padding:40px;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+#counter{
+    font-size:2rem;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Time Since June 25, 2026 • 10:18 PM</h1>
+    <div id="counter">Loading...</div>
+</div>
+
+<script>
+const startDate = new Date("2026-06-25T22:18:00");
+
+function updateCounter() {
+    const now = new Date();
+    let diff = now - startDate;
+
+    if (diff < 0) {
+        document.getElementById("counter").textContent =
+            "That time hasn't happened yet.";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff %= (1000 * 60 * 60 * 24);
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff %= (1000 * 60 * 60);
+
+    const minutes = Math.floor(diff / (1000 * 60));
+    diff %= (1000 * 60);
+
+    const seconds = Math.floor(diff / 1000);
+
+    document.getElementById("counter").textContent =
+        `${days} day${days !== 1 ? "s" : ""}, ` +
+        `${hours} hour${hours !== 1 ? "s" : ""}, ` +
+        `${minutes} minute${minutes !== 1 ? "s" : ""}, ` +
+        `${seconds} second${seconds !== 1 ? "s" : ""}`;
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+</script>
+
+</body>
+</html>
